@@ -1,0 +1,6 @@
+{
+  "name": "dev-ai-ui-testing",
+  "private": true,
+  "scripts": {"test:dom": "node tests/ui_dom_smoke.cjs"},
+  "devDependencies": {"jsdom": "26.1.0"}
+}

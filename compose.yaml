@@ -1,0 +1,22 @@
+services:
+  dev-ai:
+    build: .
+    ports:
+      - "127.0.0.1:8000:8000"
+    env_file:
+      - path: .env
+        required: false
+    volumes:
+      - devai_data:/app/data
+  orthanc:
+    image: orthancteam/orthanc:latest
+    profiles: ["pacs"]
+    ports:
+      - "127.0.0.1:8042:8042"
+      - "127.0.0.1:4242:4242"
+    volumes:
+      - ./orthanc/orthanc.json:/etc/orthanc/orthanc.json:ro
+      - orthanc_data:/var/lib/orthanc/db
+volumes:
+  devai_data:
+  orthanc_data:
